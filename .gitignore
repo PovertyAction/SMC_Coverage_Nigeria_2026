@@ -214,16 +214,10 @@ data/temp/
 data/processed/
 
 # Analysis Outputs
-outputs/**/*.pdf
-outputs/**/*.png
-outputs/**/*.jpg
-outputs/**/*.jpeg
-outputs/**/*.tex
-outputs/**/*.txt
-outputs/**/*.csv
-outputs/**/*.md
-# tables/
-# figures/
+# Final outputs in outputs/tables/ and outputs/figures/ ARE tracked.
+# Intermediate outputs are not tracked.
+outputs/intermediate/
+outputs/temp/
 
 # Stata-Specific Files
 *.tmp
@@ -260,3 +254,5 @@ do_files/demo/nbstata-demo_files/
 reports/*.html
 reports/**/**_files/
 ado/
+data/
+config/paths.do
