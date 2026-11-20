@@ -256,3 +256,35 @@ reports/**/**_files/
 ado/
 data/
 config/paths.do
+
+# ---------------------------------------------------------------
+# NEVER COMMIT DATA. Block data/tabular files anywhere in the repo,
+# in every directory (survey, listing, frame and derived files).
+# Data live outside the repo (Clean_data_noPII/, Sample/ in the project
+# Data folder) and are reached through global paths in the do-files.
+# ---------------------------------------------------------------
+*.dta
+*.csv
+*.tsv
+*.xlsx
+*.xlsm
+*.xls
+*.ods
+*.sav
+*.rds
+*.rdata
+*.parquet
+*.feather
+*.pkl
+*.zip
+# geospatial data (PSU/EA boundaries and locations)
+*.geojson
+*.kmz
+*.kml
+*.shp
+*.gpkg
+*.tif
+*.tiff
+
+# Local analysis scratch space
+_scratch/

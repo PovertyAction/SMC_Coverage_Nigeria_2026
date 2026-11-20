@@ -19,6 +19,13 @@ Note: If config.do doesn't exist, the template defaults to data/ in project root
     DATA PATH CONFIGURATION
 ------------------------------------------------------------------------------*/
 
+// SMC Nigeria pipeline: work_root is the project folder that holds ALL data and
+// outputs (nothing is stored in the repo). Set both lines:
+//   global work_root "C:/Users/YourName/Documents/.../Nigeria SMC Coverage"
+//   global data_root "$work_root/Data"      // contains Clean_data_noPII/ and Sample/
+// Outputs are written to $work_root/Pipeline_outputs, $work_root/Results
+// (and Results/Stata_versions, Results/Figures) and $work_root/Log.
+
 // OPTION 1: Data stored separately from code (RECOMMENDED for shared drives)
 // Uncomment and edit the path below:
 
