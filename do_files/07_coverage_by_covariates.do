@@ -1,4 +1,9 @@
 * ==============================================================
+* Project:   Givewell Nigeria SMC Coverage 2026
+* Author:    Steven Glazerman
+* Copyright: © 2026 Innovations for Poverty Action
+* Date:      Started November 19, 2026
+*
 * 07. First look: SMC coverage by wealth quintile and other
 *     covariates, and a regression of coverage on the covariates.
 *

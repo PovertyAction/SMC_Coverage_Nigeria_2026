@@ -1,4 +1,9 @@
 * ==============================================================
+* Project:   Givewell Nigeria SMC Coverage 2026
+* Author:    Steven Glazerman
+* Copyright: © 2026 Innovations for Poverty Action
+* Date:      Started November 19, 2026
+*
 * 05. Explanatory covariates and household wealth index (Nigeria SMC).
 *
 * Input:  $stage\NG_04_constructed.dta

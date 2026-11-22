@@ -1,4 +1,9 @@
 * ==============================================================
+* Project:   Givewell Nigeria SMC Coverage 2026
+* Author:    Steven Glazerman
+* Copyright: © 2026 Innovations for Poverty Action
+* Date:      Started November 19, 2026
+*
 * D01. Does Day 1 SMC receipt (coverage) change with the ORDER in
 *      which households in a PSU were interviewed?
 *

@@ -1,4 +1,9 @@
 * ==============================================================
+* Project:   Givewell Nigeria SMC Coverage 2026
+* Author:    Steven Glazerman
+* Copyright: © 2026 Innovations for Poverty Action
+* Date:      Started November 19, 2026
+*
 * 09. Data for a table on reasons for non-coverage of SMC.
 *
 * Input:  $stage\NG_05_covariates.dta

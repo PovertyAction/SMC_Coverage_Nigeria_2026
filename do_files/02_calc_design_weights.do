@@ -1,4 +1,9 @@
 * ==============================================================
+* Project:   Givewell Nigeria SMC Coverage 2026
+* Author:    Steven Glazerman
+* Copyright: © 2026 Innovations for Poverty Action
+* Date:      Started November 19, 2026
+*
 * 02. Stage-2 (within-PSU) selection probability and design weight.
 *
 * Input:  $stage\NG_01_prepped.dta

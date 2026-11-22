@@ -1,4 +1,9 @@
 * ==============================================================
+* Project:   Givewell Nigeria SMC Coverage 2026
+* Author:    Steven Glazerman
+* Copyright: © 2026 Innovations for Poverty Action
+* Date:      Started November 19, 2026
+*
 * 10. Weighted SMC coverage by LGA: point estimates for the LGA map
 *     (step 11, in Python, builds the map from this step's CSV).
 *

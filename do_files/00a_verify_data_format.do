@@ -1,4 +1,9 @@
 * ==============================================================
+* Project:   Givewell Nigeria SMC Coverage 2026
+* Author:    Steven Glazerman
+* Copyright: © 2026 Innovations for Poverty Action
+* Date:      Started November 19, 2026
+*
 * 00a. Verify the delivered data match what the pipeline expects.
 *
 * Stops (assert) if a key, required variable, or headline count differs.

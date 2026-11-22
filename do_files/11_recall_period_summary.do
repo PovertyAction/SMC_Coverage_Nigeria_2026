@@ -1,4 +1,9 @@
 * ==============================================================
+* Project:   Givewell Nigeria SMC Coverage 2026
+* Author:    Steven Glazerman
+* Copyright: © 2026 Innovations for Poverty Action
+* Date:      Started November 19, 2026
+*
 * 11. Recall-period summary: days between the interview and the end of
 *     each SMC cycle, by state, for cycles 1-3 and the "last cycle".
 *

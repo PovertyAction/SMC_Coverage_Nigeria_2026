@@ -1,4 +1,9 @@
 * ==============================================================
+* Project:   Givewell Nigeria SMC Coverage 2026
+* Author:    Steven Glazerman
+* Copyright: © 2026 Innovations for Poverty Action
+* Date:      Started November 19, 2026
+*
 * 06. Weighted SMC coverage indicators with cluster-corrected 95% CIs.
 *      Phase 1's 03b_svy_by_state.do, on Phase 1 + Phase 2 PSUs.
 *

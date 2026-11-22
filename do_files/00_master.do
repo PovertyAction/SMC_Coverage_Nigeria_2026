@@ -1,4 +1,9 @@
 * ==============================================================
+* Project:   Givewell Nigeria SMC Coverage 2026
+* Author:    Steven Glazerman
+* Copyright: © 2026 Innovations for Poverty Action
+* Date:      Started November 19, 2026
+*
 * MASTER DO FILE -- Nigeria SMC Coverage Survey, FINAL analysis
 * (Phase 1 + Phase 2, complete fieldwork, 19 Nov 2026 data delivery)
 *
@@ -34,7 +39,7 @@
 * NO DATA LIVES IN THIS REPO (see .gitignore).
 *
 * Usage (Windows, from the project's Stata wrapper):
-*   stata "<repo>\do_files\coverage_pipeline\00_master.do"
+*   stata "<repo>\do_files\00_master.do"
 * ==============================================================
 
 version 18
@@ -81,7 +86,7 @@ if "$data_root" == "" | "$work_root" == "" {
 * --------------------------------------------------------------
 global clean_data "$data_root/Clean_data_noPII"
 global sample_dir "$data_root/Sample"
-global code       "$project_path/do_files/coverage_pipeline"
+global code       "$project_path/do_files"
 
 * Main input: File A (household-level merged file).
 global merged_file "$clean_data/household_merged_listing_survey_tracker_phase1_phase2.dta"
@@ -136,7 +141,7 @@ global use_stage1_weight 0
 *     cd "<repo>"
 *     global start_step 6
 *     global stop_step  8
-*     do "do_files/coverage_pipeline/00_master.do"
+*     do "do_files/00_master.do"
 * A step needs the stage file of the step before it from an earlier run
 * (steps 6-11 all read NG_05). Step 9 (reasons for non-coverage, T.03
 * analysis) is ON HOLD per the PI (2026-11-20): it also needs recoding for

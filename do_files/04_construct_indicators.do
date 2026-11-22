@@ -1,4 +1,9 @@
 * ==============================================================
+* Project:   Givewell Nigeria SMC Coverage 2026
+* Author:    Steven Glazerman
+* Copyright: © 2026 Innovations for Poverty Action
+* Date:      Started November 19, 2026
+*
 * 04. SMC coverage constructs for consented, interviewed households.
 *     Phase 1 definitions (03_construct_and_analyze.do) on the merged
 *     file, plus the cycle-by-cycle (Section X) and other-children
