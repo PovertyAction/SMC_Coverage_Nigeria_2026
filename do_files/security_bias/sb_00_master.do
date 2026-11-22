@@ -29,6 +29,12 @@
 *   sb_03  sb_03_adjust_coverage.do     coverage under: (1) reweighting to the
 *                                       original-draw composition, (2) a tipping-
 *                                       point grid, (3) the partly worked PSUs
+*   sb_04  sb_04_gradient_neighbours.do coverage in the excluded PSUs predicted
+*                                       from an insecurity gradient and from
+*                                       neighbouring LGAs
+*   sb_05  sb_05_bounds_summary.do      worst-case bounds (0% to 100% coverage in
+*                                       the excluded PSUs) and a summary table of
+*                                       every approach
 *
 * Needs the coverage pipeline's stage file NG_05_covariates (run 00_master.do
 * first). Paths come from 00_globals.do and config.do. Usage (Windows wrapper):
@@ -73,7 +79,8 @@ if _rc {
 capture log close sb
 log using "$logs/sb_00_master.log", replace text name(sb)
 
-foreach s in sb_01_build_universe sb_02_exclusion_profile sb_03_adjust_coverage {
+foreach s in sb_01_build_universe sb_02_exclusion_profile sb_03_adjust_coverage ///
+    sb_04_gradient_neighbours sb_05_bounds_summary {
     di _n as text "{hline 70}" _n "STEP: `s'" _n "{hline 70}"
     do "$sb_code/`s'.do"
 }

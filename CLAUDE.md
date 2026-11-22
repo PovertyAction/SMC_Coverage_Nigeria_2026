@@ -39,8 +39,9 @@ may be displayed. IPA approves Claude for Public and Internal data only.
 - Open assumptions for the study team: `count_unvisited_as_nonresp`, `use_stage1_weight`,
   weights for the 10 surveyed-but-not-listed households.
 - Security-exclusion pipeline: `do_files/security_bias/` (run after the coverage pipeline).
-  First version built; the approaches still to add are LGA-neighbour imputation and an
-  insecurity-gradient model. Paths are in `do_files/00_globals.do`, shared with `00_master.do`.
+  Steps sb_01 to sb_05 cover the universe, exclusion profile, reweighting, tipping grid, an
+  insecurity gradient, neighbour-LGA imputation and 0%-100% bounds. Paths are in
+  `do_files/00_globals.do`, shared with `00_master.do`.
 - Related work: population model comparison is in the separate `GW_PSU_Population_Models`
   repository.
 

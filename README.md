@@ -115,7 +115,7 @@ py do_files/tools/make_keep_vars.py "<path to File A .dta>"
 │   ├── 12_map_coverage_by_lga.py
 │   ├── keep_survey_vars.do     Generated list of survey variables to load
 │   ├── tools/make_keep_vars.py Regenerates the list
-│   ├── security_bias/          Security-exclusion pipeline (sb_00_master.do, sb_01 to sb_03)
+│   ├── security_bias/          Security-exclusion pipeline (sb_00_master.do, sb_01 to sb_05)
 │   └── diagnostics/            One-off checks (not part of the pipeline)
 ├── docs/                       Project documentation
 ├── Justfile                    Convenience commands
@@ -137,6 +137,8 @@ stata "<repo>\do_files\security_bias\sb_00_master.do"
 | sb_01 | `sb_01_build_universe.do` | Classifies every PSU in File B (security, out of scope, other replaced, completed, no data). Security = replacement reason 1 or 2, plus reason 3 or 4 PSUs whose field note describes insecurity. Out-of-scope PSUs (no structures or eligible households, institutions) are dropped. |
 | sb_02 | `sb_02_exclusion_profile.do` | Exclusion rates by state and urban/rural among the original draw, frame profile of excluded PSUs, and a linear probability model of exclusion. |
 | sb_03 | `sb_03_adjust_coverage.do` | Coverage under reweighting to the original-draw composition, under slot nonresponse adjustment, over a grid of assumed coverage gaps (tipping point), and in the security PSUs that were partly worked. |
+| sb_04 | `sb_04_gradient_neighbours.do` | Predicts coverage in the unworked security PSUs from an insecurity gradient (reported insecurity, LGA exclusion rate) and from neighbouring LGAs, and recomputes the estimates. |
+| sb_05 | `sb_05_bounds_summary.do` | Worst-case bounds (0% to 100% coverage in the excluded PSUs) and `SB_summary.csv`, which lines up every approach. |
 
 Results are `SB_*.csv` in `Results/`. The outcome is unobserved in almost every excluded PSU, so
 every approach rests on an explicit assumption; none is assumption-free. Paths for this pipeline
