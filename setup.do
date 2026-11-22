@@ -62,11 +62,10 @@ include "${project_path}/.config/stata/install_packages.do"
 display _n(2) "{hline 60}"
 display as result "Setup complete!"
 display as text "{hline 60}"
-display as text "You can now run the analysis from any directory:"
-display as text `"  do "${project_path}/do_files/00_run.do""'
-display as text ""
-display as text "Or run a specific script:"
-display as text `"  do "${project_path}/do_files/00_run.do" 01_data_cleaning"'
+display as text "Next: copy config.do.template to config.do, set work_root and data_root,"
+display as text "then run the pipeline from inside the repo:"
+display as text `"  do "${project_path}/do_files/00_master.do""'
+display as text "(see README.md for running only some steps)"
 display as text "{hline 60}"
 
 * Close log

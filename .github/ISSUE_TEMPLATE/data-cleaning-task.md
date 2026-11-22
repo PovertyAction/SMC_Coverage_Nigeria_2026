@@ -65,14 +65,14 @@ assignees: []
 
 ## Output Requirements
 
-- [ ] **Cleaned dataset**: `data/clean/[filename].dta`
-- [ ] **Cleaning log**: `logs/01_data_cleaning.log`
+- [ ] **Cleaned dataset**: `Pipeline_outputs/[filename].dta` (outside the repo)
+- [ ] **Cleaning log**: `Log/00_master.log`
 - [ ] **Data documentation**: [Variable descriptions, cleaning decisions]
 
 ## Quality Control
 
 - [ ] **Code review completed**
-    - [ ] `just lint-stata-file do_files/01_data_cleaning.do` passes
+    - [ ] `just lint-stata-file do_files/01_prep_merged_data.do` passes
     - [ ] Code follows IPA standards (based on Gentzkow & Shapiro principles)
     - [ ] Documentation is complete
 - [ ] **Validation completed**

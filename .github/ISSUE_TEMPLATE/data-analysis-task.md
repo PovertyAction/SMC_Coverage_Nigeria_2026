@@ -24,16 +24,16 @@ Brief description of the analysis task
 ## Analysis Steps
 
 - [ ] **Data cleaning completed**
-    - [ ] Key verification passed (`verify_keys` function)
+    - [ ] Key and count checks pass (`do_files/00a_verify_data_format.do`)
     - [ ] Data quality report generated
     - [ ] Cleaning script documented
 - [ ] **Analysis script written**
-    - [ ] Uses standardized functions from `functions.do`
+    - [ ] Reads the pipeline stage files and switches set in `do_files/00_master.do`
     - [ ] Follows IPA coding standards
     - [ ] Includes defensive programming checks
 - [ ] **Results generated**
-    - [ ] Tables exported to `outputs/tables/`
-    - [ ] Figures saved to `outputs/figures/`
+    - [ ] Tables exported to the Results folder (outside the repo, see README)
+    - [ ] Figures saved to Results/Figures (outside the repo)
     - [ ] All outputs reproducible
 
 ## Expected Outputs
@@ -53,7 +53,7 @@ Brief description of the analysis task
     - [ ] Code follows style guidelines
     - [ ] Functions abstracted where appropriate
 - [ ] **Pipeline testing completed**
-    - [ ] `just stata-full` runs successfully
+    - [ ] `just stata-run` (the full pipeline) runs successfully
     - [ ] All outputs generated correctly
     - [ ] Results are reproducible
 - [ ] **Peer review completed**
@@ -64,8 +64,8 @@ Brief description of the analysis task
 ## Deliverables
 
 - [ ] Analysis script(s): `do_files/[script_name].do`
-- [ ] Output tables: `outputs/tables/[table_files]`
-- [ ] Output figures: `outputs/figures/[figure_files]`
+- [ ] Output tables: `Results/[table_files]` (outside the repo)
+- [ ] Output figures: `Results/Figures/[figure_files]` (outside the repo)
 - [ ] Documentation: [Brief summary or report section]
 
 ## Notes

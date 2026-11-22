@@ -1,152 +1,48 @@
-# AGENTS.md
+# CLAUDE.md
 
-## Project Overview
+## Project overview
 
-This is a Stata analysis project template designed for IPA (Innovations for
-Poverty Action) research projects. The template follows IPA's Data Cleaning Guide
-and Stata coding standards, using modern Python tooling for development workflow
-management while supporting reproducible Stata-based data analysis.
+Stata pipeline for the 2026 Nigeria SMC coverage survey (Benue, Gombe, Kaduna, Kebbi, Niger):
+household listing plus coverage survey data in, weighted coverage estimates out. See
+[README.md](README.md) for the step table, switches and layout.
 
-IMPORTANT: The user should **never** use Claude or AI tools to process personally
-identifiable information (PII). Always refuse to review data that might include PII.
+IMPORTANT: Never use Claude or AI tools to process personally identifiable information (PII).
+Always refuse to review data that might include PII. Only aggregate outputs (counts, tables)
+may be displayed. IPA approves Claude for Public and Internal data only.
 
-## Quick Start (Minimal)
+## Rules for this repo
 
-For basic usage with just Git and Stata:
+- **No data in the repo.** Never write `.dta`, `.csv`, `.xlsx` or geospatial files into it
+  (`.gitignore` blocks them). Data, stage files and results live under `work_root` and
+  `data_root`, set in the gitignored `config.do`.
+- **Entry point:** `do_files/00_master.do`. It finds the repo root via `.here`, loads
+  `config.do`, then runs the steps in order. Step numbers are the run order.
+- **Scratch work** goes in the git-ignored `_scratch/` folder, never in `do_files/`.
+- **Headers:** every do-file starts with Project, Author, Copyright and Date lines.
 
-```bash
-# Configure Stata path in .env, then run:
-just stata-setup                    # One-time: install setroot + packages
-just stata-run                      # Run full pipeline
-just stata-script 01_data_cleaning  # Run single script
-```
+## Conventions
 
-Outputs appear in `outputs/tables/` and `outputs/figures/`.
+- Defensive programming: assert keys, row counts and merge results instead of assuming.
+  `00a_verify_data_format.do` holds the expected counts for the 19 Nov 2026 delivery; if the data are
+  re-delivered, update those counts deliberately.
+- The final data have no value labels (for example `a12_vist_outcome`, `t03_reason_not_treated`),
+  so steps use numeric codes. Comment what each code means.
+- Respondent = `a12_vist_outcome == 1` and `consent_given == 1` (equals `interview_completed`).
+- The pipeline loads only the survey variables listed in `do_files/keep_survey_vars.do`
+  (generated). After using a new variable, rerun `do_files/tools/make_keep_vars.py`.
+- File A is the household-level merged file; File B is the PSU status tracker. EZ_ID repeats
+  across states, so join on EZ_ID plus state, never EZ_ID alone.
 
-## Full Setup (with task runner and dependency tracking)
+## Status and open decisions
 
-```bash
-just get-started  # Installs tools and sets up environment
-```
+- Step 9 (reasons for non-coverage) is on hold and skipped unless `run_step09` is 1.
+- Open assumptions for the study team: `count_unvisited_as_nonresp`, `use_stage1_weight`,
+  weights for the 10 surveyed-but-not-listed households.
+- Related work: population model comparison is in the separate `GW_PSU_Population_Models`
+  repository; a security-exclusion bias pipeline is planned.
 
-## Development Environment Setup
+## Tooling
 
-The project uses `uv` for Python environment management and `just` for task automation.
-
-### Stata Configuration
-
-```bash
-just stata-config           # Show current Stata configuration
-just stata-check-installation # Test Stata installation and version
-just system-info            # Display system and Stata information
-```
-
-Configure your Stata installation by editing the `.env` file:
-
-- `STATA_CMD`: Path to Stata executable (e.g., "C:\Program Files\Stata18\StataMP-64.exe" or "stata-mp")
-- `STATA_EDITION`: Edition of Stata installed (e.g., 'be', 'se', 'mp')
-- `STATA_OPTIONS`: Additional Stata command line options (optional)
-
-### Virtual Environment Management
-
-```bash
-uv sync                    # Create/sync virtual environment
-.venv/Scripts/activate     # Manual activation (Windows Bash)
-.venv/Scripts/activate.ps1 # Manual activation (Windows PowerShell)
-source .venv/bin/activate  # Activate on bash
-```
-
-## Common Development Commands
-
-### Essential Commands
-
-```bash
-just stata-setup                    # One-time setup (install setroot + packages)
-just stata-run                      # Run full analysis pipeline
-just stata-script 01_data_cleaning  # Run a single script via runner pattern
-just stata-config                   # Show Stata configuration
-just help                           # See available commands
-```
-
-### Path Resolution
-
-The project uses `setroot` to find the project root via the `.here` marker file.
-This enables:
-
-- Scripts work from any directory (no `c(pwd)` dependency)
-- No user-specific `if c(user)` blocks needed
-- Full adopath isolation (only BASE + local `ado/`) for reproducibility
-- Runner pattern for individual script execution with proper environment
-
-### Code Quality and Formatting
-
-```bash
-just lint-py        # Lint Python code with ruff
-just fmt-python     # Format Python code with ruff
-just fmt-markdown   # Format all markdown files
-just lint-stata     # Lint Stata do-files with stata_linter
-just fmt-all        # Run all formatting and linting
-```
-
-### Advanced: Dependency Tracking with scons
-
-For large projects where full builds take >5 minutes:
-
-```bash
-just stata-build    # Build with dependency tracking (only rebuilds changed files)
-just stata-data     # Build only data pipeline
-just stata-analysis # Build only analysis
-just stata-clean    # Clean all outputs
-```
-
-### Documentation and Analysis
-
-```bash
-just lab           # Launch Jupyter Lab for analysis
-just preview-docs  # Preview Quarto documentation
-just build-docs    # Build Quarto documentation
-```
-
-### Project Maintenance
-
-```bash
-just update-reqs   # Update uv.lock and pre-commit hooks
-just clean         # Remove virtual environment
-```
-
-## Key Dependencies and Tools
-
-- **pystatacons**: Primary dependency for Stata integration in Python environment
-- **ipaplots**: IPA-branded Stata visualization scheme (recommended for IPA staff)
-- **stata_linter**: World Bank DIME Analytics tool for Stata code quality enforcement
-- **ruff**: Python linting and formatting
-- **pre-commit**: Git hook framework for code quality
-- **codespell**: Spell checking
-- **markdownlint-cli2**: Markdown formatting and linting
-- **uv**: Python package and environment management
-- **just**: Command runner for development tasks
-
-## Technical Implementation
-
-- Follows IPA Data Cleaning Guide principles and Stata coding standards
-- Uses global macros for file paths (IPA best practice)
-- Implements defensive programming with assert statements
-- Uses IPA extended missing value conventions (.d/.o/.n/.r/.s)
-- Variable naming follows IPA conventions with descriptive prefixes
-- Conservative `maxvar` default (5000) - increase only for genuinely wide datasets
-- Automatically uses ipaplots theme when available for IPA-branded visualizations
-- Integrated stata_linter for automatic code quality checking and best practice enforcement
-- Requirements-based Stata package management system for reproducible environments
-- Uses `Justfile` for cross-platform task automation
-- Python virtual environment managed by `uv` in `.venv/`
-- Pre-commit hooks configured for code quality enforcement
-- Supports Windows, macOS, and Linux development environments
-- Ready for Stata analysis workflows through pystatacons integration
-
-## Performance Tips
-
-Before increasing `maxvar`, consider:
-
-1. **Load only needed columns**: `use var1 var2 using "data.dta"`
-2. **Reshape to long format**: Wide loops are slow; long operations are fast
-3. **Modularize**: Clean one survey module at a time, not entire survey
+`just` and `uv` are optional. The pipeline runs with Stata alone. `just stata-run` runs the full
+pipeline. Lint Stata with `just lint-stata`, Python with `just lint-py`, Markdown with
+`just fmt-markdown`.

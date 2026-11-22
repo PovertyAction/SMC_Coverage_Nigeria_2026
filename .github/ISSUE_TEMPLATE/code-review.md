@@ -17,7 +17,7 @@ assignees: []
 ### 1. Automation
 
 - [ ] Code is part of automated pipeline
-- [ ] Can be executed via `just stata-full` or similar command
+- [ ] Can be executed via `just stata-run` (runs `do_files/00_master.do`)
 - [ ] No manual steps required for execution
 - [ ] Dependencies clearly defined
 

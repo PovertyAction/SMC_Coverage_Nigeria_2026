@@ -249,8 +249,6 @@ config.do
 
 **/*.quarto_ipynb
 
-do_files/demo/*.html
-do_files/demo/nbstata-demo_files/
 reports/*.html
 reports/**/**_files/
 ado/

@@ -1,12 +1,12 @@
 # ==============================================================================
-# IPA Stata Template - Justfile
+# Nigeria SMC Coverage 2026 - Justfile
 # ==============================================================================
 #
 # Quick reference:
 #   just get-started           - Setup project environment
 #   just stata-setup           - One-time Stata setup (install setroot + packages)
-#   just stata-run             - Run the full analysis pipeline
-#   just stata-script <name>   - Run a single script (e.g., 01_data_cleaning)
+#   just stata-run             - Run the full pipeline (do_files/00_master.do)
+#   just stata-do <file>       - Run any do-file
 #   just stata-config          - Show Stata configuration
 #   just help                  - Show available commands
 #
@@ -84,12 +84,13 @@ stata-do dofile:
     @echo "Running Stata do file..."
     "{{ stata_cmd }}" {{ stata_options }} {{ stata_mode }} do "{{ dofile }}"
 
-# Run traditional Stata master do-file (the main way to run your analysis)
+# Run the coverage pipeline master do-file (the main way to run the analysis).
+# To run only some steps, set start_step / stop_step first (see README.md).
 [windows]
 stata-run:
     @Start-Process -FilePath "{{ stata_cmd }}" -ArgumentList '{{ stata_mode }}', 'do', 'do_files/00_master.do' -Wait -NoNewWindow -PassThru ; $log = Get-Content 00_master.log -Tail 40 ; $log ; if ($p.ExitCode -ne 0) { exit $p.ExitCode } ; if ($log -match '^\s*r\(\d+\);') { exit 1 }
 
-# Run traditional Stata master do-file (the main way to run your analysis)
+# Run the coverage pipeline master do-file (the main way to run the analysis).
 [unix]
 stata-run:
     @echo "Running Stata analysis pipeline..."
@@ -107,22 +108,6 @@ stata-setup: venv
 stata-setup: venv
     @echo "Running one-time project setup..."
     "{{ stata_cmd }}" {{ stata_options }} {{ stata_mode }} do "setup.do"
-
-# Run a specific analysis script via the runner pattern
-
-# Usage: just stata-script 01_data_cleaning
-[windows]
-stata-script script:
-    @echo "Running script: {{ script }}"
-    @& "{{ stata_cmd }}" {{ stata_options }} {{ stata_mode }} do "do_files/00_run.do" "{{ script }}"
-
-# Run a specific analysis script via the runner pattern
-
-# Usage: just stata-script 01_data_cleaning
-[unix]
-stata-script script:
-    @echo "Running script: {{ script }}"
-    "{{ stata_cmd }}" {{ stata_options }} {{ stata_mode }} do "do_files/00_run.do" "{{ script }}"
 
 # ==============================================================================
 # SETUP & INSTALLATION
@@ -271,56 +256,6 @@ stata-check-linter:
 fmt-all: lint-py fmt-python fmt-markdown lint-stata
 
 # ==============================================================================
-# ADVANCED - Dependency tracking with scons
-# For large projects where rebuild time matters (>5 min builds)
-# Only use if your full pipeline is genuinely slow
-# ==============================================================================
-
-# Run Stata analysis using statacons (rebuilds only changed files)
-stata-build:
-    uv run scons
-
-# Run specific Stata analysis targets
-stata-data:
-    uv run scons data
-
-stata-analysis:
-    uv run scons analysis
-
-stata-figures:
-    uv run scons figures
-
-# Clean Stata outputs (preserves .gitkeep files)
-stata-clean:
-    uv run scons -c
-
-# Quick data check - show basic info about analysis data
-data-info:
-    uv run scons data
-    @echo "Analysis data created. Check logs/ for data cleaning logs."
-
-# Run data quality checks
-data-check:
-    @echo "Running data quality checks..."
-    @{{ stata_cmd }} {{ stata_options }} {{ stata_mode }} do "do_files/01_data_cleaning.do"
-    @echo "Check logs/01_data_cleaning.log for results"
-
-# Generate only tables (no figures)
-stata-tables:
-    uv run scons analysis
-
-# Comprehensive analysis pipeline with status updates
-stata-full:
-    @echo "Starting full Stata analysis pipeline..."
-    @echo "Step 1: Data cleaning and preparation"
-    uv run scons data
-    @echo "Step 2: Analysis and tables"
-    uv run scons analysis
-    @echo "Step 3: Figures and visualizations"
-    uv run scons figures
-    @echo "Analysis complete! Check outputs/ for results"
-
-# ==============================================================================
 # HELP & UTILITIES
 # ==============================================================================
 
@@ -333,13 +268,9 @@ help:
     @echo "just system-info          - Display system information"
     @echo ""
     @echo "=== STATA ANALYSIS ==="
-    @echo "just stata-run            - Run full analysis pipeline"
-    @echo "just stata-script <name>  - Run single script (e.g., 01_data_cleaning)"
+    @echo "just stata-run            - Run the full coverage pipeline (do_files/00_master.do)"
     @echo "just stata-do <file>      - Run any do-file directly"
-    @echo ""
-    @echo "=== ADVANCED (scons) ==="
-    @echo "just stata-full           - Complete Stata analysis with dependency tracking"
-    @echo "just stata-build          - Build with scons (only rebuilds changed files)"
+    @echo "(to run only some steps, set start_step / stop_step: see README.md)"
     @echo ""
     @echo "For complete command list, see: just --list"
 
