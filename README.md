@@ -108,23 +108,44 @@ py do_files/tools/make_keep_vars.py "<path to File A .dta>"
 ├── .here                       Project root marker
 ├── config.do.template          Copy to config.do (gitignored) and edit paths
 ├── do_files/
-│   ├── 00_master.do            Runs everything, in order
+│   ├── 00_globals.do           Paths shared by all pipelines (config, data, outputs)
+│   ├── 00_master.do            Runs the coverage pipeline, in order
 │   ├── 00a_verify_data_format.do
 │   ├── 01_ ... 11_*.do         Pipeline steps
 │   ├── 12_map_coverage_by_lga.py
 │   ├── keep_survey_vars.do     Generated list of survey variables to load
 │   ├── tools/make_keep_vars.py Regenerates the list
+│   ├── security_bias/          Security-exclusion pipeline (sb_00_master.do, sb_01 to sb_03)
 │   └── diagnostics/            One-off checks (not part of the pipeline)
 ├── docs/                       Project documentation
 ├── Justfile                    Convenience commands
 └── setup.do                    One-time package setup
 ```
 
+## Security-exclusion pipeline
+
+Some PSUs could not be worked for security reasons and were replaced by reserve PSUs, so the
+coverage estimates describe the accessible population. `do_files/security_bias/` asks how much
+that could matter. Run the coverage pipeline first (it needs `NG_05_covariates`), then:
+
+```bash
+stata "<repo>\do_files\security_bias\sb_00_master.do"
+```
+
+| Step | Do-file | What it does |
+|---|---|---|
+| sb_01 | `sb_01_build_universe.do` | Classifies every PSU in File B (security, out of scope, other replaced, completed, no data). Security = replacement reason 1 or 2, plus reason 3 or 4 PSUs whose field note describes insecurity. Out-of-scope PSUs (no structures or eligible households, institutions) are dropped. |
+| sb_02 | `sb_02_exclusion_profile.do` | Exclusion rates by state and urban/rural among the original draw, frame profile of excluded PSUs, and a linear probability model of exclusion. |
+| sb_03 | `sb_03_adjust_coverage.do` | Coverage under reweighting to the original-draw composition, under slot nonresponse adjustment, over a grid of assumed coverage gaps (tipping point), and in the security PSUs that were partly worked. |
+
+Results are `SB_*.csv` in `Results/`. The outcome is unobserved in almost every excluded PSU, so
+every approach rests on an explicit assumption; none is assumption-free. Paths for this pipeline
+come from `do_files/00_globals.do`, shared with `00_master.do`.
+
 ## Related work
 
-- Population model comparison (WorldPop, IHME, atlas.ai against the listing) lives in a
+- Population model comparison (WorldPop, WOPR, IHME, atlas.ai against the listing) lives in a
   separate repository, `GW_PSU_Population_Models`.
-- A pipeline for PSUs excluded for security reasons is planned.
 
 ## Development tools
 
