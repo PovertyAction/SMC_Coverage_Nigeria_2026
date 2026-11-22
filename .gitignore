@@ -242,7 +242,6 @@ outputs/temp/
 # User-specific Stata configuration (may contain local paths)
 config.do
 
-.sconsign.dblite
 *.typ
 
 .claude/settings.local.json

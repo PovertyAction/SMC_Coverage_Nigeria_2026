@@ -1,12 +1,10 @@
 [project]
 name = "ipa-stata-template"
 version = "0.1.0"
-description = "Stata analysis project template for reproducible research using statacons and best practices"
+description = "Stata analysis pipeline for the 2026 Nigeria SMC coverage survey"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "pystatacons>=3.0.4",
-    "scons>=4.10.1",
     "jupyter>=1.0.0",
     "matplotlib>=3.10.8",
     "pandas>=2.0.0",
@@ -68,11 +66,6 @@ ignore = [
     "D203",
     "D213",
 ]
-
-[tool.ruff.lint.per-file-ignores]
-# SCons injects these functions at runtime
-"SConstruct" = ["F821"]
-"SConscript" = ["F821"]
 
 [tool.ruff.format]
 docstring-code-format = true

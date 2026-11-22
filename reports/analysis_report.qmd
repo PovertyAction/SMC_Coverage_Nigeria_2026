@@ -117,7 +117,7 @@ def check_outputs():
     if not tables_exist or not figures_exist:
         print("⚠️  **Note**: Some analysis outputs are missing. Run the following to generate all outputs:\n")
         print("```bash")
-        print("just stata-full")
+        print("just stata-run")
         print("```\n")
 
     return {"tables": tables_exist, "figures": figures_exist}
@@ -434,7 +434,7 @@ def display_table_conditional(table_path, caption="", label=""):
 
 # Executive Summary
 
-This report presents the results of our data analysis using the IPA Stata Template, which integrates best practices from IPA's Data Cleaning Guide, Data Carpentry Stata Economics curriculum, and modern reproducible research workflows. The analysis pipeline combines traditional econometric methods with state-of-the-art reproducibility tools including statacons for dependency management, ipaplots for IPA-branded visualizations, and Python/Jupyter integration for dynamic report generation.
+This report presents the results of our data analysis using the IPA Stata Template, which integrates best practices from IPA's Data Cleaning Guide, Data Carpentry Stata Economics curriculum, and modern reproducible research workflows. The analysis pipeline combines traditional econometric methods with state-of-the-art reproducibility tools including ipaplots for IPA-branded visualizations, and Python/Jupyter integration for dynamic report generation.
 
 ## Key Findings
 
@@ -453,7 +453,7 @@ This analysis demonstrates the implementation of reproducible research practices
 
 - **IPA Data Standards**: Following IPA's data cleaning and management guidelines
 - **Data Carpentry Methods**: Research-grade programming techniques for data exploration and analysis
-- **Modern Workflow Tools**: statacons for dependency management, ipaplots for visualization
+- **Modern Workflow Tools**: ipaplots for visualization
 - **Reproducible Reporting**: Quarto with Python/Jupyter integration for dynamic, programmable reports
 - **Environment Management**: uv virtual environment ensuring reproducible Python dependencies
 
@@ -909,7 +909,7 @@ This project demonstrates the value of integrating traditional econometric analy
 
 ## Research Impact
 
-The reproducible workflow implemented in this project establishes a new standard for empirical research in development economics. By combining IPA's data management best practices with cutting-edge computational tools (statacons, Quarto, Python integration), we demonstrate how researchers can achieve both analytical rigor and complete transparency.
+The reproducible workflow implemented in this project establishes a new standard for empirical research in development economics. By combining IPA's data management best practices with cutting-edge computational tools (Quarto, Python integration), we demonstrate how researchers can achieve both analytical rigor and complete transparency.
 
 This approach ensures that all results can be verified, critiqued, and extended by future researchers, contributing to the cumulative progress of social science research and meeting the highest standards for research integrity and reproducibility.
 
@@ -933,7 +933,7 @@ from datetime import date
 print("- **Python Version**: " + sys.version.split()[0])
 print("- **Analysis Date**: " + str(date.today()))
 print("- **Template Version**: 0.1.0")
-print("- **Dependencies**: statacons, ipaplots, estout, reghdfe")
+print("- **Dependencies**: ipaplots, estout, reghdfe")
 
 # Try to get Stata version if available
 try:
@@ -956,7 +956,7 @@ To replicate this analysis:
 2. **Run Complete Analysis**:
 
    ```bash
-   just stata-full
+   just stata-run
    ```
 
 3. **Generate Report**:
@@ -986,7 +986,7 @@ def summarize_logs():
         else:
             print("No log files found. Run analysis to generate logs.")
     else:
-        print("Log directory not found. Run 'just stata-full' to generate analysis logs.")
+        print("Log directory not found. Run 'just stata-run' to generate analysis logs.")
 
 summarize_logs()
 ```
