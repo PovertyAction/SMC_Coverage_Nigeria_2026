@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.12"
 resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32'",
@@ -1490,7 +1490,7 @@ wheels = [
 
 [[package]]
 name = "nbstata"
-version = "0.8.6"
+version = "0.8.7"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "beautifulsoup4" },
@@ -1504,9 +1504,9 @@ dependencies = [
     { name = "pandas" },
     { name = "pygments" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/53/74/3d0891cb8ad2ed975ff11e9c644d23617553d5e714ab96fa73d449b3d362/nbstata-0.8.6.tar.gz", hash = "sha256:32c02e8c62dd7e640ff347e4e68b10d8b8bd41ce182cd84617ebc5ca12869ee5", size = 188223, upload-time = "2026-01-22T22:56:51.741Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/c8/ba/7725bc9c1f5bc96083e0fed2e4e83a6d76d9cbae4b173ebf36289cd53d51/nbstata-0.8.7.tar.gz", hash = "sha256:305e03d85bfbf2b5aa0ddbbb319be33705a664c3a5b8aa2e620e1d38ea55aa16", size = 187229, upload-time = "2026-09-30T00:15:55.536Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/82/74/fb1eaf11d6879e5548af504b966771721381c939d62b03210f3931dc5a9b/nbstata-0.8.6-py3-none-any.whl", hash = "sha256:99ed2b0207cd976ef2a798799013687e3af8d879505164d74892684276e62c91", size = 126300, upload-time = "2026-01-22T22:56:50.278Z" },
+    { url = "https://files.pythonhosted.org/packages/d2/2e/4b44a743c3baa99510902fac02749a983b2c1b94b27eed9d49bd608f0c03/nbstata-0.8.7-py3-none-any.whl", hash = "sha256:8097bf0a255a1eda1524b2832fcb6c1810d58dc95c6e27badb72b6983273787d", size = 126781, upload-time = "2026-09-30T00:15:54.479Z" },
 ]
 
 [[package]]
