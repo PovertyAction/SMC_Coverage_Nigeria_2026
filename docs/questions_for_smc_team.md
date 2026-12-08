@@ -1,6 +1,6 @@
 # Questions for the SMC Nigeria team
 
-Open questions about the survey data, as of 21 Nov 2026. Add new questions at the top of the
+Open questions about the survey data, as of 8 Dec 2026. Add new questions at the top of the
 relevant section, with the date, and record the answer under the question when it comes in.
 
 ## Security exclusions and fieldwork dates
