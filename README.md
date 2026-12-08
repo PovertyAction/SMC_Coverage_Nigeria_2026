@@ -15,8 +15,9 @@ Niger states into weighted coverage estimates, with checks at each step.
 ## What the pipeline does
 
 The survey used a two-stage design: PSUs (enumeration zones) selected from a frame, then up
-to 11 households drawn per PSU from a fresh listing. A respondent is a household with a
-completed interview (`a12_vist_outcome == 1` and consent given). Estimates are weighted by
+to 11 households drawn per PSU from a fresh listing. (Late in the field period we dropped this and went to a census of households in remaining PSUs).
+
+A respondent is a household with a completed interview (`a12_vist_outcome == 1` and consent given). Estimates are weighted by
 the design weight (inverse of the within-PSU selection probability) times a nonresponse
 adjustment within state by urban/rural cells, with PSUs as clusters and states as strata.
 
